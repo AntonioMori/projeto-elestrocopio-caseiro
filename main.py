@@ -41,16 +41,26 @@ while True:
         if entrada == "0" or entrada == "":
             break
 
-        alpha = float(entrada.replace(",", "."))
+        if "," in entrada:
+            partes = entrada.split(",")
+            graus = int(float(partes[0]))
+            minutos = float(partes[1])
+            alpha = graus + minutos / 60
+            alpha_str = f"{graus}º {int(minutos)}'"
+        else:
+            alpha = float(entrada)
+            graus = int(alpha)
+            minutos = (alpha - graus) * 60
+            alpha_str = f"{graus}º {int(round(minutos))}'"
 
         if alpha <= 0 or alpha >= 180:
             print("  ⚠ Ângulo inválido. Digite um valor entre 0° e 180°.")
             continue
 
         q = calcular_carga(alpha)
-        medicoes.append((alpha, q))
+        medicoes.append((alpha_str, alpha, q))
 
-        print(f"  ✔  α = {alpha:.1f}°  →  q = {q:.4e} C  ({q*1e8:.4f} × 10⁻⁸ C)")
+        print(f"  ✔  α = {alpha_str}  →  q = {q:.4e} C  ({q*1e8:.4f} × 10⁻⁸ C)")
 
     except ValueError:
         print("  ⚠ Entrada inválida. Digite apenas números.")
@@ -76,4 +86,10 @@ if medicoes:
     print(f"  Carga média    : {media:.4e} C  ({media*1e8:.4f} × 10⁻⁸ C)")
     print(f"  Desvio padrão  : {desvio:.4e} C  ({desvio*1e8:.4f} × 10⁻⁸ C)")
     print("=" * 52)
-    
+
+    # ── Salvar em TXT ─────────────────────────────────────────────────────────
+    nome_arquivo = "medicoes.txt"
+    with open(nome_arquivo, "w", encoding="utf-8") as f:
+        for a, q in medicoes:
+            f.write(f"{a:.1f}    {q:.4e}\n")
+    print(f"\n  Medições salvas em '{nome_arquivo}'.")
