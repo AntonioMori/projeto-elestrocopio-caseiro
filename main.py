@@ -74,10 +74,10 @@ if medicoes:
     print("=" * 52)
     print(f"  {'Nº':<4} {'α (°)':<10} {'q (C)':<20} {'q (×10⁻⁸ C)':<15}")
     print("-" * 52)
-    for i, (a, q) in enumerate(medicoes, 1):
-        print(f"  {i:<4} {a:<10.1f} {q:<20.4e} {q*1e8:<15.4f}")
+    for i, (a_str, a, q) in enumerate(medicoes, 1):
+        print(f"  {i:<4} {a_str:<12} {q:<20.4e} {q*1e8:<15.4f}")
 
-    cargas = [q for _, q in medicoes]
+    cargas = [q for _, _, q in medicoes]
     media  = sum(cargas) / len(cargas)
     desvio = math.sqrt(sum((q - media)**2 for q in cargas) / len(cargas))
 
@@ -90,6 +90,6 @@ if medicoes:
     # ── Salvar em TXT ─────────────────────────────────────────────────────────
     nome_arquivo = "medicoes.txt"
     with open(nome_arquivo, "w", encoding="utf-8") as f:
-        for a, q in medicoes:
-            f.write(f"{a:.1f}    {q:.4e}\n")
+        for a_str, a, q in medicoes:
+            f.write(f"{a_str}    {q:.4e}\n")
     print(f"\n  Medições salvas em '{nome_arquivo}'.")
